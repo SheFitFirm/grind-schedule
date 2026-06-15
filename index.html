@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Daily Rule — 10-Week Summer Routine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#ECEAE3;
+    --card:#FAF9F5;
+    --ink:#181A1F;
+    --muted:#62646C;
+    --faint:#9A9A92;
+    --line:#D7D4CB;
+    --work:#2E4A6B;
+    --train:#A4392C;
+    --fuel:#4F6B3A;
+    --read:#8A6A1F;
+    --rest:#5E626B;
+    --admin:#9A988E;
+    --break:#B07A2A;
+    --now-bg:#FFF8E1;
+    --now-border:#F0B429;
+    --disp:"Bricolage Grotesque",sans-serif;
+    --body:"Inter",sans-serif;
+    --mono:"JetBrains Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    padding:clamp(16px,4vw,48px);
+    max-width:1240px;
+    margin:0 auto;
+  }
+  .eyebrow{
+    font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--muted);display:flex;gap:14px;align-items:center;flex-wrap:wrap;
+  }
+  .eyebrow::after{content:"";flex:1;height:1px;background:var(--line);min-width:40px}
+  h1{
+    font-family:var(--disp);font-weight:800;font-size:clamp(40px,9vw,86px);
+    line-height:.94;letter-spacing:-.02em;margin:.18em 0 .12em;
+  }
+  h1 em{font-style:normal;color:var(--train)}
+  .tagline{font-family:var(--mono);font-size:clamp(12px,2.4vw,14px);color:var(--muted);letter-spacing:.02em;}
+  .constants{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px;}
+  .const{
+    border:1px solid var(--line);background:var(--card);border-radius:2px;
+    padding:9px 14px;display:flex;flex-direction:column;gap:1px;
+  }
+  .const .k{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
+  .const .v{font-family:var(--mono);font-size:15px;font-weight:600}
+  .const.flag{background:var(--ink);border-color:var(--ink)}
+  .const.flag .k{color:#9a9aa2}
+  .const.flag .v{color:#fff}
+  .const.flag .v span{color:var(--train)}
+  .sec{margin-top:40px}
+  .sec-h{
+    font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--muted);display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  }
+  .sec-h::before{content:attr(data-n);font-weight:700;color:var(--ink)}
+  .sec-h::after{content:"";flex:1;height:1px;background:var(--line)}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;}
+  .wd{
+    background:var(--card);border:1px solid var(--line);border-radius:2px;
+    padding:10px 8px 12px;text-align:center;
+  }
+  .wd .d{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .wd .t{font-family:var(--disp);font-weight:700;font-size:13px;margin-top:7px;line-height:1.25}
+  .wd .tag{
+    display:inline-block;margin-top:8px;font-family:var(--mono);font-size:9px;
+    letter-spacing:.1em;padding:2px 6px;border-radius:2px;color:#fff;
+  }
+  .wd .tag.A{background:var(--train)}
+  .wd .tag.B{background:var(--work)}
+  .wd .tag.C{background:var(--fuel)}
+  .wd .tag.D{background:var(--rest)}
+  .wd.is-today{outline:2px solid var(--train);outline-offset:1px;background:#fff}
+  .wd.is-today .d{color:var(--train);font-weight:700}
+  .templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+  .daycard{
+    background:var(--card);border:1px solid var(--line);border-radius:3px;
+    padding:20px 20px 8px;position:relative;
+  }
+  .daycard.is-today{outline:2px solid var(--train);outline-offset:2px}
+  .daycard .badge{
+    position:absolute;top:-1px;right:-1px;font-family:var(--mono);font-size:9px;
+    letter-spacing:.12em;background:var(--train);color:#fff;padding:4px 8px;
+    border-radius:0 3px 0 6px;display:none;
+  }
+  .daycard.is-today .badge{display:block}
+  .dc-tpl{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+  .dc-name{font-family:var(--disp);font-weight:700;font-size:21px;line-height:1.05;margin:3px 0 2px}
+  .dc-sub{font-family:var(--mono);font-size:11px;color:var(--muted);margin-bottom:16px}
+  .dc-sub b{color:var(--train);font-weight:600}
+  .rail{border-top:1px solid var(--line)}
+  .block{
+    display:grid;
+    grid-template-columns:48px 4px 1fr auto;
+    gap:10px;
+    padding:9px 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+    transition:background .2s;
+    border-radius:2px;
+  }
+  .block.is-now{
+    background:var(--now-bg);
+    outline:2px solid var(--now-border);
+    outline-offset:-1px;
+    border-radius:3px;
+    position:relative;
+  }
+  .block.is-now::before{
+    content:"▶ NOW";
+    position:absolute;
+    top:-10px;left:50%;transform:translateX(-50%);
+    font-family:var(--mono);font-size:9px;letter-spacing:.14em;
+    background:var(--now-border);color:#fff;
+    padding:2px 7px;border-radius:2px;
+    white-space:nowrap;
+  }
+  .block .time{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ink);padding-top:1px}
+  .block .bar{align-self:stretch;border-radius:2px;background:var(--rest);min-width:4px}
+  .block .info .lbl{font-size:13.5px;font-weight:500;line-height:1.3}
+  .block .info .sub{font-family:var(--mono);font-size:10.5px;color:var(--muted);display:block;margin-top:1px}
+  .block .dur{
+    font-family:var(--mono);font-size:10px;font-weight:600;
+    color:var(--faint);white-space:nowrap;padding-top:2px;
+    text-align:right;
+  }
+  .block[data-cat="work"] .bar{background:var(--work)}
+  .block[data-cat="train"] .bar{background:var(--train)}
+  .block[data-cat="fuel"] .bar{background:var(--fuel)}
+  .block[data-cat="read"] .bar{background:var(--read)}
+  .block[data-cat="rest"] .bar{background:var(--rest)}
+  .block[data-cat="admin"] .bar{background:var(--admin)}
+  .block[data-cat="brk"] .bar{background:var(--break)}
+  .block[data-cat="church"] .bar{background:var(--read)}
+  .block[data-cat="work"] .info .lbl{color:var(--work)}
+  .block[data-cat="train"] .info .lbl{color:var(--train)}
+  .block[data-cat="read"] .info .lbl{color:var(--read)}
+  .block[data-cat="church"] .info .lbl{color:var(--read)}
+  .block[data-cat="brk"] .info .lbl{color:var(--break)}
+  .block[data-cat="work"].is-now .dur,
+  .block[data-cat="train"].is-now .dur,
+  .block[data-cat="read"].is-now .dur{color:var(--now-border)}
+  .total{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:11px 0 4px;font-family:var(--mono);font-size:11px;color:var(--muted);
+  }
+  .total b{color:var(--work);font-weight:700;font-size:13px}
+  .legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+  .lg{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;color:var(--muted)}
+  .lg i{width:11px;height:11px;border-radius:2px;display:inline-block}
+  .refgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;}
+  .ref{
+    background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);
+    border-radius:2px;padding:16px 18px;
+  }
+  .ref.work{border-left-color:var(--work)}
+  .ref.fuel{border-left-color:var(--fuel)}
+  .ref.read{border-left-color:var(--read)}
+  .ref.train{border-left-color:var(--train)}
+  .ref.monk{border-left-color:var(--ink)}
+  .ref h3{font-family:var(--disp);font-weight:700;font-size:16px;margin-bottom:9px}
+  .ref p{font-size:13px;color:#33353b;margin-bottom:7px}
+  .ref p:last-child{margin-bottom:0}
+  .ref .num{font-family:var(--mono);font-weight:600;color:var(--ink)}
+  .ref .warn{color:var(--train);font-weight:500}
+  footer{
+    margin-top:38px;padding-top:16px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:11px;color:var(--faint);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+  @media (max-width:600px){
+    .week{grid-template-columns:repeat(4,1fr)}
+    .block{grid-template-columns:44px 4px 1fr auto;gap:7px}
+  }
+  @media print{
+    body{padding:0;background:#fff}
+    .daycard,.ref,.wd,.const{break-inside:avoid}
+    .templates{grid-template-columns:repeat(2,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">10 weeks · monk mode · no distractions</div>
+  <h1>The&nbsp;Daily&nbsp;<em>Rule</em></h1>
+  <div class="tagline">Web3 security · BJJ · Calisthenics · Scripture · no phone · no social life · full output</div>
+</header>
+
+<div class="constants">
+  <div class="const"><span class="k">Wake</span><span class="v">06:00</span></div>
+  <div class="const"><span class="k">Sleep</span><span class="v">21:30</span></div>
+  <div class="const"><span class="k">Focus block</span><span class="v">90min on / 20min off</span></div>
+  <div class="const"><span class="k">Phone</span><span class="v">Blocked</span></div>
+  <div class="const"><span class="k">Weekly Web3</span><span class="v">~55h 30m</span></div>
+  <div class="const flag"><span class="k">Daily non-negotiables</span><span class="v">Web3 <span>8h+</span> · Bible · Eat <span>3000+</span> · Train</span></div>
+</div>
+
+<!-- WEEK MAP -->
+<section class="sec">
+  <div class="sec-h" data-n="01">The week at a glance</div>
+  <div class="week" id="week">
+    <div class="wd" data-day="1"><div class="d">Mon</div><div class="t">BJJ morning + Calisthenics</div><span class="tag A">Template A</span></div>
+    <div class="wd" data-day="2"><div class="d">Tue</div><div class="t">BJJ evening only</div><span class="tag B">Template B</span></div>
+    <div class="wd" data-day="3"><div class="d">Wed</div><div class="t">BJJ morning + Calisthenics</div><span class="tag A">Template A</span></div>
+    <div class="wd" data-day="4"><div class="d">Thu</div><div class="t">BJJ evening only</div><span class="tag B">Template B</span></div>
+    <div class="wd" data-day="5"><div class="d">Fri</div><div class="t">Calisthenics + Web3</div><span class="tag C">Template C</span></div>
+    <div class="wd" data-day="6"><div class="d">Sat</div><div class="t">Calisthenics + Web3</div><span class="tag C">Template C</span></div>
+    <div class="wd" data-day="0"><div class="d">Sun</div><div class="t">Church + Web3 + Bible</div><span class="tag D">Template D</span></div>
+  </div>
+</section>
+
+<!-- DAY TEMPLATES -->
+<section class="sec">
+  <div class="sec-h" data-n="02">Daily schedules — live now tracking</div>
+  <div class="templates">
+
+    <!-- TEMPLATE A: Mon/Wed -->
+    <div class="daycard" id="tpl-A" data-tpl="A">
+      <div class="badge">TODAY</div>
+      <div class="dc-tpl">Template A</div>
+      <div class="dc-name">Monday &amp; Wednesday</div>
+      <div class="dc-sub">BJJ <b>07:32 → 09:50</b> · calisthenics afternoon · Bible at breakfast</div>
+      <div class="rail" id="rail-A">
+        <div class="block" data-cat="rest"    data-start="06:00" data-end="06:15"><div class="time">06:00</div><div class="bar"></div><div class="info"><span class="lbl">Wake</span><span class="sub">500ml water · hygiene</span></div><div class="dur">15min</div></div>
+        <div class="block" data-cat="read"    data-start="06:15" data-end="07:10"><div class="time">06:15</div><div class="bar"></div><div class="info"><span class="lbl">Breakfast + Bible</span><span class="sub">light meal · read while eating</span></div><div class="dur">55min</div></div>
+        <div class="block" data-cat="admin"   data-start="07:10" data-end="07:32"><div class="time">07:10</div><div class="bar"></div><div class="info"><span class="lbl">Pack gi + head to bus stop</span><span class="sub">2 min walk</span></div><div class="dur">22min</div></div>
+        <div class="block" data-cat="train"   data-start="07:32" data-end="09:50"><div class="time">07:32</div><div class="bar"></div><div class="info"><span class="lbl">Bus + BJJ</span><span class="sub">→ home 09:50</span></div><div class="dur">2h 18m</div></div>
+        <div class="block" data-cat="fuel"    data-start="09:50" data-end="10:20"><div class="time">09:50</div><div class="bar"></div><div class="info"><span class="lbl">Shower + big post-training meal</span><span class="sub">protein + carbs</span></div><div class="dur">30min</div></div>
+        <div class="block" data-cat="work"    data-start="10:20" data-end="11:50"><div class="time">10:20</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 1</span><span class="sub">theory / audit reports</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"     data-start="11:50" data-end="12:10"><div class="time">11:50</div><div class="bar"></div><div class="info"><span class="lbl">Break</span><span class="sub">stretch · no phone</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="work"    data-start="12:10" data-end="13:40"><div class="time">12:10</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 2</span><span class="sub">hands-on / CTFs</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="fuel"    data-start="13:40" data-end="14:20"><div class="time">13:40</div><div class="bar"></div><div class="info"><span class="lbl">Lunch</span><span class="sub">big meal</span></div><div class="dur">40min</div></div>
+        <div class="block" data-cat="work"    data-start="14:20" data-end="15:50"><div class="time">14:20</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 3</span><span class="sub">deep work</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"     data-start="15:50" data-end="16:10"><div class="time">15:50</div><div class="bar"></div><div class="info"><span class="lbl">Break</span><span class="sub">prep for calisthenics</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="train"   data-start="16:10" data-end="17:10"><div class="time">16:10</div><div class="bar"></div><div class="info"><span class="lbl">Calisthenics</span><span class="sub">push / pull / legs rotation</span></div><div class="dur">1h</div></div>
+        <div class="block" data-cat="fuel"    data-start="17:10" data-end="17:40"><div class="time">17:10</div><div class="bar"></div><div class="info"><span class="lbl">Shower + protein meal</span><span class="sub"></span></div><div class="dur">30min</div></div>
+        <div class="block" data-cat="work"    data-start="17:40" data-end="19:10"><div class="time">17:40</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 4</span><span class="sub">practice / review</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"     data-start="19:10" data-end="19:30"><div class="time">19:10</div><div class="bar"></div><div class="info"><span class="lbl">Break</span><span class="sub">no phone</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="work"    data-start="19:30" data-end="20:30"><div class="time">19:30</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 5</span><span class="sub">review + notes</span></div><div class="dur">60min</div></div>
+        <div class="block" data-cat="fuel"    data-start="20:30" data-end="21:00"><div class="time">20:30</div><div class="bar"></div><div class="info"><span class="lbl">Dinner</span><span class="sub"></span></div><div class="dur">30min</div></div>
+        <div class="block" data-cat="rest"    data-start="21:00" data-end="21:30"><div class="time">21:00</div><div class="bar"></div><div class="info"><span class="lbl">Wind down</span><span class="sub">no screens · prepare for tomorrow</span></div><div class="dur">30min</div></div>
+        <div class="block" data-cat="rest"    data-start="21:30" data-end="06:00"><div class="time">21:30</div><div class="bar"></div><div class="info"><span class="lbl">Sleep</span><span class="sub">8h 30min</span></div><div class="dur">8h 30m</div></div>
+      </div>
+      <div class="total"><span>Web3 today</span><b>~7h 30m</b></div>
+    </div>
+
+    <!-- TEMPLATE B: Tue/Thu -->
+    <div class="daycard" id="tpl-B" data-tpl="B">
+      <div class="badge">TODAY</div>
+      <div class="dc-tpl">Template B</div>
+      <div class="dc-name">Tuesday &amp; Thursday</div>
+      <div class="dc-sub">BJJ evening <b>16:10 → 20:35</b> · front-load all Web3 · Bible on the bus</div>
+      <div class="rail" id="rail-B">
+        <div class="block" data-cat="rest"  data-start="06:00" data-end="06:15"><div class="time">06:00</div><div class="bar"></div><div class="info"><span class="lbl">Wake</span><span class="sub">500ml water · hygiene</span></div><div class="dur">15min</div></div>
+        <div class="block" data-cat="fuel"  data-start="06:15" data-end="06:45"><div class="time">06:15</div><div class="bar"></div><div class="info"><span class="lbl">Full breakfast</span><span class="sub">no rush</span></div><div class="dur">30min</div></div>
+        <div class="block" data-cat="work"  data-start="06:45" data-end="08:15"><div class="time">06:45</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 1</span><span class="sub">hardest material, fresh mind</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"   data-start="08:15" data-end="08:35"><div class="time">08:15</div><div class="bar"></div><div class="info"><span class="lbl">Break</span><span class="sub">no phone</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="work"  data-start="08:35" data-end="10:05"><div class="time">08:35</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 2</span><span class="sub">deep work</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"   data-start="10:05" data-end="10:25"><div class="time">10:05</div><div class="bar"></div><div class="info"><span class="lbl">Break + snack</span><span class="sub">no phone</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="work"  data-start="10:25" data-end="11:55"><div class="time">10:25</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 3</span><span class="sub">CTFs / hands-on</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="fuel"  data-start="11:55" data-end="12:40"><div class="time">11:55</div><div class="bar"></div><div class="info"><span class="lbl">Lunch</span><span class="sub">big meal</span></div><div class="dur">45min</div></div>
+        <div class="block" data-cat="work"  data-start="12:40" data-end="14:10"><div class="time">12:40</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 4</span><span class="sub">practice audits</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"   data-start="14:10" data-end="14:30"><div class="time">14:10</div><div class="bar"></div><div class="info"><span class="lbl">Break</span><span class="sub">no phone</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="work"  data-start="14:30" data-end="16:00"><div class="time">14:30</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 5</span><span class="sub">review + notes</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="fuel"  data-start="16:00" data-end="16:10"><div class="time">16:00</div><div class="bar"></div><div class="info"><span class="lbl">Snack + pack gi</span><span class="sub"></span></div><div class="dur">10min</div></div>
+        <div class="block" data-cat="train" data-start="16:10" data-end="20:35"><div class="time">16:10</div><div class="bar"></div><div class="info"><span class="lbl">Bus + BJJ</span><span class="sub">Bible on bus → home 20:35</span></div><div class="dur">4h 25m</div></div>
+        <div class="block" data-cat="fuel"  data-start="20:35" data-end="21:00"><div class="time">20:35</div><div class="bar"></div><div class="info"><span class="lbl">Shower + big dinner</span><span class="sub">post-training meal</span></div><div class="dur">25min</div></div>
+        <div class="block" data-cat="rest"  data-start="21:00" data-end="21:30"><div class="time">21:00</div><div class="bar"></div><div class="info"><span class="lbl">Wind down</span><span class="sub">no screens</span></div><div class="dur">30min</div></div>
+        <div class="block" data-cat="rest"  data-start="21:30" data-end="06:00"><div class="time">21:30</div><div class="bar"></div><div class="info"><span class="lbl">Sleep</span><span class="sub">8h 30min</span></div><div class="dur">8h 30m</div></div>
+      </div>
+      <div class="total"><span>Web3 today</span><b>~7h 30m</b></div>
+    </div>
+
+    <!-- TEMPLATE C: Fri/Sat -->
+    <div class="daycard" id="tpl-C" data-tpl="C">
+      <div class="badge">TODAY</div>
+      <div class="dc-tpl">Template C</div>
+      <div class="dc-name">Friday &amp; Saturday</div>
+      <div class="dc-sub">No BJJ · calisthenics morning · bank Web3 · longer Bible block</div>
+      <div class="rail" id="rail-C">
+        <div class="block" data-cat="rest"  data-start="06:00" data-end="06:15"><div class="time">06:00</div><div class="bar"></div><div class="info"><span class="lbl">Wake</span><span class="sub">500ml water · hygiene</span></div><div class="dur">15min</div></div>
+        <div class="block" data-cat="fuel"  data-start="06:15" data-end="06:45"><div class="time">06:15</div><div class="bar"></div><div class="info"><span class="lbl">Full breakfast</span><span class="sub">30min</span></div><div class="dur">30min</div></div>
+        <div class="block" data-cat="train" data-start="06:45" data-end="07:45"><div class="time">06:45</div><div class="bar"></div><div class="info"><span class="lbl">Calisthenics</span><span class="sub">fresh body · push/pull/legs rotation</span></div><div class="dur">1h</div></div>
+        <div class="block" data-cat="fuel"  data-start="07:45" data-end="08:15"><div class="time">07:45</div><div class="bar"></div><div class="info"><span class="lbl">Shower + protein meal</span><span class="sub"></span></div><div class="dur">30min</div></div>
+        <div class="block" data-cat="work"  data-start="08:15" data-end="09:45"><div class="time">08:15</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 1</span><span class="sub">hardest material</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"   data-start="09:45" data-end="10:05"><div class="time">09:45</div><div class="bar"></div><div class="info"><span class="lbl">Break</span><span class="sub">no phone</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="work"  data-start="10:05" data-end="11:35"><div class="time">10:05</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 2</span><span class="sub">deep work</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"   data-start="11:35" data-end="11:55"><div class="time">11:35</div><div class="bar"></div><div class="info"><span class="lbl">Break + snack</span><span class="sub">no phone</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="work"  data-start="11:55" data-end="13:25"><div class="time">11:55</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 3</span><span class="sub">CTFs / hands-on</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="fuel"  data-start="13:25" data-end="14:10"><div class="time">13:25</div><div class="bar"></div><div class="info"><span class="lbl">Lunch</span><span class="sub">big meal</span></div><div class="dur">45min</div></div>
+        <div class="block" data-cat="work"  data-start="14:10" data-end="15:40"><div class="time">14:10</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 4</span><span class="sub">practice audits</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"   data-start="15:40" data-end="16:00"><div class="time">15:40</div><div class="bar"></div><div class="info"><span class="lbl">Break</span><span class="sub">no phone</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="work"  data-start="16:00" data-end="17:30"><div class="time">16:00</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 5</span><span class="sub">review + write-ups</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"   data-start="17:30" data-end="17:50"><div class="time">17:30</div><div class="bar"></div><div class="info"><span class="lbl">Break</span><span class="sub">no phone</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="work"  data-start="17:50" data-end="18:50"><div class="time">17:50</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 6</span><span class="sub">bank ahead</span></div><div class="dur">60min</div></div>
+        <div class="block" data-cat="fuel"  data-start="18:50" data-end="19:30"><div class="time">18:50</div><div class="bar"></div><div class="info"><span class="lbl">Dinner</span><span class="sub"></span></div><div class="dur">40min</div></div>
+        <div class="block" data-cat="read"  data-start="19:30" data-end="21:00"><div class="time">19:30</div><div class="bar"></div><div class="info"><span class="lbl">Bible — longer block</span><span class="sub">catch up / get ahead</span></div><div class="dur">1h 30m</div></div>
+        <div class="block" data-cat="rest"  data-start="21:00" data-end="21:30"><div class="time">21:00</div><div class="bar"></div><div class="info"><span class="lbl">Wind down</span><span class="sub">no screens</span></div><div class="dur">30min</div></div>
+        <div class="block" data-cat="rest"  data-start="21:30" data-end="06:00"><div class="time">21:30</div><div class="bar"></div><div class="info"><span class="lbl">Sleep</span><span class="sub">8h 30min</span></div><div class="dur">8h 30m</div></div>
+      </div>
+      <div class="total"><span>Web3 today</span><b>~9h 30m</b></div>
+    </div>
+
+    <!-- TEMPLATE D: Sun -->
+    <div class="daycard" id="tpl-D" data-tpl="D">
+      <div class="badge">TODAY</div>
+      <div class="dc-tpl">Template D</div>
+      <div class="dc-name">Sunday</div>
+      <div class="dc-sub">Church <b>09:00 → 12:30</b> · full rest from training · biggest Bible day</div>
+      <div class="rail" id="rail-D">
+        <div class="block" data-cat="rest"   data-start="06:00" data-end="06:15"><div class="time">06:00</div><div class="bar"></div><div class="info"><span class="lbl">Wake</span><span class="sub">500ml water · hygiene</span></div><div class="dur">15min</div></div>
+        <div class="block" data-cat="fuel"   data-start="06:15" data-end="06:45"><div class="time">06:15</div><div class="bar"></div><div class="info"><span class="lbl">Full breakfast</span><span class="sub">no rush</span></div><div class="dur">30min</div></div>
+        <div class="block" data-cat="work"   data-start="06:45" data-end="08:15"><div class="time">06:45</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 1</span><span class="sub">hardest material, fresh mind</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"    data-start="08:15" data-end="08:35"><div class="time">08:15</div><div class="bar"></div><div class="info"><span class="lbl">Break</span><span class="sub">no phone · get ready for church</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="church" data-start="08:35" data-end="09:00"><div class="time">08:35</div><div class="bar"></div><div class="info"><span class="lbl">Head to church</span><span class="sub"></span></div><div class="dur">25min</div></div>
+        <div class="block" data-cat="church" data-start="09:00" data-end="12:30"><div class="time">09:00</div><div class="bar"></div><div class="info"><span class="lbl">Church</span><span class="sub">counts toward scripture pillar</span></div><div class="dur">3h 30m</div></div>
+        <div class="block" data-cat="fuel"   data-start="12:30" data-end="13:15"><div class="time">12:30</div><div class="bar"></div><div class="info"><span class="lbl">Home + lunch</span><span class="sub">big meal</span></div><div class="dur">45min</div></div>
+        <div class="block" data-cat="work"   data-start="13:15" data-end="14:45"><div class="time">13:15</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 2</span><span class="sub">deep work</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"    data-start="14:45" data-end="15:05"><div class="time">14:45</div><div class="bar"></div><div class="info"><span class="lbl">Break</span><span class="sub">no phone</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="work"   data-start="15:05" data-end="16:35"><div class="time">15:05</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 3</span><span class="sub">CTFs / hands-on</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="brk"    data-start="16:35" data-end="16:55"><div class="time">16:35</div><div class="bar"></div><div class="info"><span class="lbl">Break + snack</span><span class="sub">no phone</span></div><div class="dur">20min</div></div>
+        <div class="block" data-cat="work"   data-start="16:55" data-end="18:25"><div class="time">16:55</div><div class="bar"></div><div class="info"><span class="lbl">Web3 · Block 4</span><span class="sub">review + write-ups</span></div><div class="dur">90min</div></div>
+        <div class="block" data-cat="fuel"   data-start="18:25" data-end="19:05"><div class="time">18:25</div><div class="bar"></div><div class="info"><span class="lbl">Dinner</span><span class="sub"></span></div><div class="dur">40min</div></div>
+        <div class="block" data-cat="read"   data-start="19:05" data-end="21:00"><div class="time">19:05</div><div class="bar"></div><div class="info"><span class="lbl">Bible — biggest block</span><span class="sub">catch up / get ahead · 1h 55m</span></div><div class="dur">1h 55m</div></div>
+        <div class="block" data-cat="rest"   data-start="21:00" data-end="21:30"><div class="time">21:00</div><div class="bar"></div><div class="info"><span class="lbl">Wind down</span><span class="sub">prepare for the week</span></div><div class="dur">30min</div></div>
+        <div class="block" data-cat="rest"   data-start="21:30" data-end="06:00"><div class="time">21:30</div><div class="bar"></div><div class="info"><span class="lbl">Sleep</span><span class="sub">8h 30min</span></div><div class="dur">8h 30m</div></div>
+      </div>
+      <div class="total"><span>Web3 today</span><b>~6h 30m</b></div>
+    </div>
+
+  </div>
+
+  <div class="legend">
+    <span class="lg"><i style="background:var(--work)"></i>Web3 / deep work</span>
+    <span class="lg"><i style="background:var(--train)"></i>BJJ + calisthenics</span>
+    <span class="lg"><i style="background:var(--read)"></i>Scripture</span>
+    <span class="lg"><i style="background:var(--fuel)"></i>Fuel</span>
+    <span class="lg"><i style="background:var(--break)"></i>20min break (no phone)</span>
+    <span class="lg"><i style="background:var(--rest)"></i>Rest / wind down</span>
+    <span class="lg"><i style="background:var(--admin)"></i>Prep / commute</span>
+    <span class="lg"><i style="background:var(--now-border)"></i>NOW</span>
+  </div>
+</section>
+
+<!-- REFERENCE -->
+<section class="sec">
+  <div class="sec-h" data-n="03">The rules behind the blocks</div>
+  <div class="refgrid">
+    <div class="ref work">
+      <h3>Web3 · 90min on, 20min off</h3>
+      <p>Every block is exactly <span class="num">90 minutes</span> of focused work followed by a hard <span class="num">20-minute</span> break. No bleed between them.</p>
+      <p>Mornings = hardest material. Afternoons = hands-on (CTFs, practice audits). Evenings = review + notes.</p>
+      <p class="warn">Mon–Thu hit ~7h30. Fri–Sat bank the extra. Sun is lighter due to church. Weekly total ~55h.</p>
+    </div>
+    <div class="ref monk">
+      <h3>Monk mode · phone is a tool</h3>
+      <p>All social media and distraction apps blocked with a password you don't know. Phone is for: alarm, Bible app, music/white noise only.</p>
+      <p>Breaks are for physical recovery — stretch, walk, lie down. Not scrolling. Not texting.</p>
+      <p class="warn">This is what separates 10 weeks of real progress from 10 weeks of feeling busy.</p>
+    </div>
+    <div class="ref fuel">
+      <h3>Fuel · 76 → 80kg, stay ripped</h3>
+      <p><span class="num">3000–3200 kcal</span>, protein <span class="num">~150–165g</span>, carbs around training, protein at every meal.</p>
+      <p>If the scale isn't moving after <span class="num">2 weeks</span>, add <span class="num">200–300 kcal</span> — 10h/week of training burns a lot.</p>
+      <p class="warn">Aim ~0.3–0.5kg/week. Some early gain is water and glycogen, not just muscle.</p>
+    </div>
+    <div class="ref read">
+      <h3>Scripture · Ezdráš → finish</h3>
+      <p>Mon/Wed: Bible during breakfast. Tue/Thu: Bible on the bus both ways. Fri/Sat: dedicated evening block. Sun: church + biggest reading block.</p>
+      <p class="warn">Finishing is a bonus, not a non-negotiable. If you read faster than expected, bank that time back into Web3.</p>
+    </div>
+    <div class="ref train">
+      <h3>Train · 8 sessions/week</h3>
+      <p>4× BJJ + 4× calisthenics (~10h total). Alternate push / pull / legs on calisthenics days. Sunday = full rest from training.</p>
+      <p class="warn">Run a deload every 4th week — cut calisthenics volume ~40%. Week 4 and Week 8. Don't skip it.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Wake 06:00 · Sleep 21:30 · 8h30 rest · 90min blocks · no phone</span>
+  <span>Bible on the bus · breaks are for the body · monk mode</span>
+</footer>
+
+<script>
+(function(){
+  // --- today highlight ---
+  var day = new Date().getDay(); // 0=Sun
+  var tplMap = {1:'A',2:'B',3:'A',4:'B',5:'C',6:'C',0:'D'};
+  var tpl = tplMap[day];
+
+  document.querySelectorAll('.wd').forEach(function(el){
+    if(parseInt(el.getAttribute('data-day'),10)===day) el.classList.add('is-today');
+  });
+  var card = document.getElementById('tpl-'+tpl);
+  if(card) card.classList.add('is-today');
+
+  // --- now highlight ---
+  function timeToMins(str){
+    var p=str.split(':');
+    return parseInt(p[0],10)*60+parseInt(p[1],10);
+  }
+
+  function highlightNow(){
+    var now = new Date();
+    var nowMins = now.getHours()*60+now.getMinutes();
+
+    // clear all
+    document.querySelectorAll('.block').forEach(function(b){ b.classList.remove('is-now'); });
+
+    var rail = document.getElementById('rail-'+tpl);
+    if(!rail) return;
+
+    var blocks = rail.querySelectorAll('.block');
+    for(var i=0;i<blocks.length;i++){
+      var b = blocks[i];
+      var s = timeToMins(b.getAttribute('data-start'));
+      var eStr = b.getAttribute('data-end');
+      var e = timeToMins(eStr);
+      // handle overnight (sleep block ends next morning)
+      if(e < s) e += 24*60;
+      var n = nowMins;
+      if(n < s) n += 24*60; // handle if we're past midnight
+      if(n >= s && n < e){
+        b.classList.add('is-now');
+        b.scrollIntoView({behavior:'smooth',block:'nearest'});
+        break;
+      }
+    }
+  }
+
+  highlightNow();
+  setInterval(highlightNow, 60000); // update every minute
+})();
+</script>
+</body>
+</html>
